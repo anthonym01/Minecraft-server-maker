@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Join Samuel's Minecraft Server | minecraft.samuelm.us.to</title>
+    <link rel="icon" type="image/png" href="/img/logo.png">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Silkscreen / Press Start 2P for authentic Minecraft feel -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Press+Start+2P&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+        <link rel="stylesheet" type="text/css" href="css/index.css">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        pixel: ['"Silkscreen"', 'monospace'],
+                        retro: ['"Press Start 2P"', 'monospace'],
+                    },
+                    colors: {
+                        mc: {
+                            emerald: '#10B981',
+                            emeraldBright: '#22C55E',
+                            emeraldDark: '#059669',
+                            dirt: '#593D29',
+                            grass: '#4A8B2C',
+                            stone: '#475569',
+                            guiBg: '#C6C6C6',
+                            guiDark: '#373737',
+                            guiLight: '#FFFFFF',
+                            guiShadow: '#555555',
+                        }
+                    },
+                    animation: {
+                        'float-slow': 'float 6s ease-in-out infinite',
+                        'cloud-drift-1': 'drift 65s linear infinite',
+                        'cloud-drift-2': 'drift 90s linear infinite reverse',
+                        'cloud-drift-3': 'drift 110s linear infinite',
+                        'twinkle': 'twinkle 3.5s ease-in-out infinite',
+                        'pulse-glow': 'pulseGlow 2.5s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-6px)' },
+                        },
+                        drift: {
+                            '0%': { transform: 'translateX(-15%)' },
+                            '100%': { transform: 'translateX(115%)' },
+                        },
+                        twinkle: {
+                            '0%, 100%': { opacity: '0.25', transform: 'scale(0.9)' },
+                            '50%': { opacity: '1', transform: 'scale(1.15)' },
+                        },
+                        pulseGlow: {
+                            '0%, 100%': { opacity: '1', boxShadow: '0 0 15px rgba(16, 185, 129, 0.5)' },
+                            '50%': { opacity: '.7', boxShadow: '0 0 5px rgba(16, 185, 129, 0.2)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="min-h-screen bg-[#070b14] text-slate-100 font-sans antialiased selection:bg-emerald-500/30 selection:text-emerald-200 overflow-x-hidden relative">
+
+    <!-- ===================================================================== -->
+    <!-- LAYERED MINECRAFT MOUNTAINS & ATMOSPHERIC SKY BACKGROUND              -->
+    <!-- ===================================================================== -->
+    <div id="parallax-bg" class="fixed inset-0 z-0 pointer-events-none overflow-hidden select-none">
+        <!-- Sky layers respond to the device's light or dark theme preference -->
+        <div class="night-sky absolute inset-0"></div>
+        <div class="day-sky absolute inset-0"></div>
+        
+        <!-- Subtle Warm Horizon Glow behind the peaks -->
+        <div class="horizon-glow absolute bottom-[18%] left-1/2 -translate-x-1/2 w-[120vw] h-[45vh] blur-3xl"></div>
+
+        <!-- Blocky Pixel Stars (Generated cleanly via SVG) -->
+        <svg class="night-stars absolute inset-0 w-full h-[65%] opacity-80" xmlns="http://www.w3.org/2000/svg">
+            <g fill="#E2E8F0">
+                <rect x="8%" y="10%" width="3" height="3" class="animate-twinkle" style="animation-delay: 0.2s;"/>
+                <rect x="16%" y="22%" width="4" height="4" fill="#A7F3D0" class="animate-twinkle" style="animation-delay: 1.1s;"/>
+                <rect x="24%" y="8%" width="3" height="3" class="animate-twinkle" style="animation-delay: 2.3s;"/>
+                <rect x="42%" y="6%" width="4" height="4" class="animate-twinkle" style="animation-delay: 1.9s;"/>
+                <rect x="64%" y="9%" width="3" height="3" class="animate-twinkle" style="animation-delay: 2.7s;"/>
+                <rect x="81%" y="7%" width="3" height="3" fill="#A7F3D0" class="animate-twinkle" style="animation-delay: 0.9s;"/>
+                <rect x="94%" y="11%" width="2" height="2" class="animate-twinkle" style="animation-delay: 1.6s;"/>
+                <rect x="48%" y="26%" width="3" height="3" class="animate-twinkle" style="animation-delay: 1.2s;"/>
+            </g>
+        </svg>
+
+        <!-- Blocky Square Minecraft Moon -->
+        <div class="night-moon absolute top-[9%] right-[12%] sm:right-[16%] w-12 h-12 sm:w-16 sm:h-16 bg-slate-100/90 shadow-[0_0_40px_rgba(226,232,240,0.35)] border-4 border-slate-300/60" data-parallax="0.0075">
+            <div class="w-3 h-3 bg-slate-300/60 absolute top-2 left-2"></div>
+            <div class="w-4 h-2 bg-slate-300/50 absolute bottom-2 right-2"></div>
+        </div>
+        <div class="day-sun absolute top-[9%] right-[12%] sm:right-[16%] w-12 h-12 sm:w-16 sm:h-16" aria-hidden="true" data-parallax="0.0075">
+            <div class="absolute top-2 left-2 w-3 h-3 bg-amber-100/80"></div>
+        </div>
+
+        <!-- Drifting Blocky Minecraft Clouds -->
+        <div class="absolute top-[14%] left-0 w-full h-24 opacity-25" data-parallax="0.01">
+            <!-- Cloud 1 -->
+            <div class="absolute top-2 w-44 h-8 bg-slate-200 animate-cloud-drift-1">
+                <div class="w-24 h-5 bg-slate-100 -top-4 left-8 relative"></div>
+                <div class="w-36 h-3 bg-slate-400 top-3 left-4 relative"></div>
+            </div>
+            <!-- Cloud 2 -->
+            <div class="absolute top-14 w-56 h-7 bg-slate-300 animate-cloud-drift-2" style="animation-delay: -25s;">
+                <div class="w-28 h-5 bg-slate-100 -top-4 left-12 relative"></div>
+            </div>
+        </div>
+
+        <!-- DISTANT VOXEL MOUNTAIN RANGE (Layer 1 - Misty Slate Blue) -->
+        <svg data-parallax="0.0125" class="daytime-landscape absolute bottom-0 left-0 w-full h-[55vh] min-h-[340px] preserve-3d" viewBox="0 0 1440 500" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Distant stepped voxel peaks -->
+            <polygon fill="#162033" points="
+                0,500 0,320 60,320 60,280 120,280 120,230 180,230 180,180 240,180 240,140 310,140 310,180 370,180 370,240 430,240 430,290 500,290 
+                500,240 560,240 560,190 630,190 630,130 700,130 700,90 780,90 780,140 840,140 840,200 910,200 910,260 980,260 
+                980,210 1050,210 1050,160 1120,160 1120,120 1200,120 1200,170 1270,170 1270,230 1340,230 1340,280 1440,280 1440,500
+            "/>
+            <!-- Distant Snow Caps (Stepped Blocky Snow) -->
+            <polygon fill="#334155" points="240,140 310,140 310,180 280,180 280,165 240,165"/>
+            <polygon fill="#3B4B63" points="700,90 780,90 780,140 750,140 750,120 725,120 725,135 700,135"/>
+            <polygon fill="#334155" points="1120,120 1200,120 1200,170 1170,170 1170,150 1120,150"/>
+        </svg>
+
+        <!-- MIDGROUND SNOW-CAPPED MINECRAFT PEAKS (Layer 2 - Crisp Stone & Snow) -->
+        <svg data-parallax="0.0225" class="daytime-landscape absolute bottom-0 left-0 w-full h-[46vh] min-h-[280px]" viewBox="0 0 1440 450" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Left Peak Body (Stone) -->
+            <polygon fill="#1E293B" points="
+                -20,450 -20,250 40,250 40,200 100,200 100,140 160,140 160,90 230,90 230,140 290,140 290,200 350,200 350,270 430,270 430,450
+            "/>
+            <!-- Left Peak Shadow Side -->
+            <polygon fill="#0F172A" points="
+                230,90 230,140 290,140 290,200 350,200 350,270 430,270 430,450 245,450 245,230 210,230 210,150 195,150 195,90
+            "/>
+            <!-- Left Peak Snow Cap (Bright Crisp Pixel Snow) -->
+            <polygon fill="#CBD5E1" points="
+                160,90 230,90 230,140 255,140 255,165 215,165 215,145 185,145 185,175 140,175 140,140 160,140
+            "/>
+            <polygon fill="#94A3B8" points="
+                195,90 230,90 230,140 255,140 255,165 215,165 215,145 195,145
+            "/>
+
+            <!-- Center-Right Grand Mountain (Stone) -->
+            <polygon fill="#1E293B" points="
+                760,450 760,310 830,310 830,250 900,250 900,180 970,180 970,110 1040,110 1040,60 1130,60 1130,110 1200,110 1200,180 1270,180 1270,240 1350,240 1350,300 1460,300 1460,450
+            "/>
+            <!-- Grand Mountain Right Shadow Side -->
+            <polygon fill="#0F172A" points="
+                1085,60 1130,60 1130,110 1200,110 1200,180 1270,180 1270,240 1350,240 1350,300 1460,300 1460,450 1100,450 1100,230 1070,230 1070,130 1085,130
+            "/>
+            <!-- Grand Mountain Snow Cap -->
+            <polygon fill="#E2E8F0" points="
+                1040,60 1130,60 1130,110 1165,110 1165,145 1120,145 1120,125 1090,125 1090,160 1045,160 1045,135 1005,135 1005,165 970,165 970,110 1040,110
+            "/>
+            <polygon fill="#94A3B8" points="
+                1085,60 1130,60 1130,110 1165,110 1165,145 1120,145 1120,125 1090,125 1090,160 1085,160
+            "/>
+        </svg>
+
+        <!-- FOREGROUND ALPINE RIDGE, GRASS BLOCKS & SPRUCE TREES (Layer 3) -->
+        <svg data-parallax="0.0325" class="daytime-landscape absolute bottom-0 left-0 w-full h-[26vh] min-h-[160px]" viewBox="0 0 1440 240" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Dark Voxel Soil Base -->
+            <polygon fill="#090E17" points="
+                0,240 0,140 120,140 120,120 260,120 260,150 440,150 440,170 680,170 680,155 880,155 880,130 1060,130 1060,110 1260,110 1260,135 1440,135 1440,240
+            "/>
+            <!-- Emerald-Tinted Minecraft Grass Top Layer -->
+            <polygon fill="#143829" points="
+                0,140 120,140 120,120 260,120 260,150 440,150 440,170 680,170 680,155 880,155 880,130 1060,130 1060,110 1260,110 1260,135 1440,135 1440,150 1260,150 1260,125 1060,125 1060,145 880,145 880,170 680,170 680,185 440,185 440,165 260,165 260,135 120,135 120,155 0,155
+            "/>
+
+            <!-- Blocky Spruce Tree 1 (Left) -->
+            <g transform="translate(75, 45)">
+                <rect x="16" y="65" width="8" height="30" fill="#2A1D15"/>
+                <rect x="4" y="50" width="32" height="16" fill="#0F2E22"/>
+                <rect x="8" y="34" width="24" height="16" fill="#133A2B"/>
+                <rect x="12" y="18" width="16" height="16" fill="#174735"/>
+                <rect x="16" y="6" width="8" height="12" fill="#1C5741"/>
+            </g>
+
+            <!-- Blocky Spruce Tree 2 (Left-Mid) -->
+            <g transform="translate(185, 25)">
+                <rect x="18" y="70" width="10" height="25" fill="#2A1D15"/>
+                <rect x="2" y="52" width="42" height="18" fill="#0C261C"/>
+                <rect x="7" y="34" width="32" height="18" fill="#113527"/>
+                <rect x="12" y="16" width="22" height="18" fill="#154331"/>
+                <rect x="18" y="2" width="10" height="14" fill="#1A523C"/>
+            </g>
+
+            <!-- Blocky Spruce Tree 3 (Right-Mid) -->
+            <g transform="translate(1120, 20)">
+                <rect x="18" y="68" width="10" height="25" fill="#2A1D15"/>
+                <rect x="2" y="50" width="42" height="18" fill="#0C261C"/>
+                <rect x="7" y="32" width="32" height="18" fill="#113527"/>
+                <rect x="12" y="14" width="22" height="18" fill="#154331"/>
+                <rect x="18" y="0" width="10" height="14" fill="#1A523C"/>
+            </g>
+
+            <!-- Blocky Spruce Tree 4 (Far Right) -->
+            <g transform="translate(1310, 40)">
+                <rect x="16" y="65" width="8" height="30" fill="#2A1D15"/>
+                <rect x="4" y="50" width="32" height="16" fill="#0F2E22"/>
+                <rect x="8" y="34" width="24" height="16" fill="#133A2B"/>
+                <rect x="12" y="18" width="16" height="16" fill="#174735"/>
+                <rect x="16" y="6" width="8" height="12" fill="#1C5741"/>
+            </g>
+        </svg>
+
+        <div class="daytime-wash absolute inset-0"></div>
+
+        <!-- Bottom Vignette Gradient so foreground content has crisp legibility -->
+        <div class="absolute inset-0 bg-gradient-to-t from-[#05080f]/90 via-transparent to-[#05080f]/40"></div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- TOAST NOTIFICATION (Floating Copy Confirmation)                       -->
+    <!-- ===================================================================== -->
+    <div id="toast" role="status" aria-live="polite" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-4 transition-all duration-300">
+        <div class="flex items-center gap-3 px-5 py-3 rounded-xl bg-slate-900/95 border border-emerald-500/50 shadow-[0_10px_35px_rgba(16,185,129,0.25)] backdrop-blur-md">
+            <span class="flex items-center justify-center w-6 h-6 rounded-md bg-emerald-500/20 text-emerald-400">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+                </svg>
+            </span>
+            <div class="text-sm font-medium text-slate-100">
+                Copied <span class="font-mono text-emerald-400 font-semibold">minecraft.samuelm.us.to</span> to clipboard!
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MAIN PAGE CONTENT                                                     -->
+    <!-- ===================================================================== -->
+    <div id="page-content" class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 flex flex-col gap-10 sm:gap-14">
+
+        <!-- TOP NAVBAR / STATUS BAR -->
+        <header class="flex flex-wrap items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <!-- Pixel Grass Block Icon SVG -->
+                <div class="w-10 h-10 rounded-lg bg-slate-900/80 border border-slate-700/80 flex items-center justify-center shadow-lg backdrop-blur-md">
+                    <svg class="w-6 h-6" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Grass Top -->
+                        <rect x="2" y="2" width="12" height="4" fill="#22C55E"/>
+                        <rect x="2" y="6" width="3" height="2" fill="#22C55E"/>
+                        <rect x="7" y="6" width="2" height="3" fill="#22C55E"/>
+                        <rect x="11" y="6" width="3" height="2" fill="#22C55E"/>
+                        <!-- Dirt Base -->
+                        <rect x="2" y="6" width="12" height="8" fill="#78350F" fill-opacity="0.85"/>
+                        <rect x="2" y="6" width="3" height="2" fill="#22C55E"/>
+                        <rect x="7" y="6" width="2" height="3" fill="#22C55E"/>
+                        <rect x="11" y="6" width="3" height="2" fill="#22C55E"/>
+                        <rect x="4" y="10" width="2" height="2" fill="#92400E"/>
+                        <rect x="10" y="11" width="2" height="2" fill="#451A03"/>
+                    </svg>
+                </div>
+                <div>
+                    <span class="font-pixel text-sm sm:text-base tracking-wider text-white block leading-tight">SAMUELM.US.TO</span>
+                    <span class="text-xs text-slate-400">Free Survival & Community Realm</span>
+                </div>
+            </div>
+
+            <!-- Live-style Server Status Pill -->
+            <div id="server-status" data-state="checking" role="status" aria-live="polite" class="server-status-pill inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-slate-900/75 border border-emerald-500/30 backdrop-blur-md shadow-sm">
+                <span class="relative flex h-2.5 w-2.5">
+                    <span class="status-ping animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                    <span class="status-dot relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+                </span>
+                <span id="server-status-label" class="status-label text-xs sm:text-sm font-medium text-emerald-300">Checking server status...</span>
+            </div>
+        </header>
+
+        <!-- ================================================================= -->
+        <!-- 1. HERO SECTION & ONE-CLICK IP COPY BOX                           -->
+        <!-- ================================================================= -->
+        <section class="text-center max-w-3xl mx-auto pt-2 sm:pt-4">
+            <!-- Top Badge -->
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-300 text-xs font-semibold tracking-wide uppercase mb-5 backdrop-blur-sm">
+                <svg class="w-3.5 h-3.5 text-emerald-400" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.38z" clip-rule="evenodd"/>
+                </svg>
+                100% Free to Play • Java Edition
+            </div>
+
+            <!-- Main Headline -->
+            <h1 class="font-pixel text-2xl sm:text-4xl md:text-[42px] text-white leading-snug tracking-tight drop-shadow-[0_4px_18px_rgba(0,0,0,0.65)] mb-4">
+                Start Your Adventure in <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-300 via-emerald-400 to-teal-300">Samuel's World</span>
+            </h1>
+
+            <p class="text-slate-300 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed mb-8">
+                No pay-to-win, no complicated setup. Copy the server address below, open Minecraft, and jump straight into our mountain survival world with friends.
+            </p>
+
+            <!-- PROMINENT SERVER ADDRESS COPY CARD -->
+            <div class="relative max-w-xl mx-auto group">
+                <!-- Subtle emerald outer glow -->
+                <div class="absolute -inset-0.5 bg-gradient-to-r from-emerald-500/40 via-teal-400/30 to-emerald-500/40 rounded-2xl blur opacity-75 group-hover:opacity-100 transition duration-500"></div>
+                
+                <div class="relative flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 p-2.5 sm:p-3 rounded-2xl bg-slate-900/90 border border-slate-700/80 backdrop-blur-xl shadow-2xl">
+                    <!-- Left IP Display -->
+                    <div class="flex items-center gap-3.5 px-3 py-2 text-left overflow-hidden">
+                        <div class="flex-shrink-0 w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"/>
+                            </svg>
+                        </div>
+                        <div class="min-w-0 flex-1">
+                            <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Server Address (IP)</div>
+                            <div id="server-ip-text" class="font-mono text-base sm:text-lg font-bold text-white truncate select-all">minecraft.samuelm.us.to</div>
+                        </div>
+                    </div>
+
+                    <!-- One-Click Copy Button -->
+                    <button id="copy-ip-btn" type="button" onclick="copyServerIP()" class="flex-shrink-0 inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl font-semibold text-sm sm:text-base bg-emerald-500 hover:bg-emerald-400 active:scale-[0.98] text-slate-950 shadow-[0_4px_0_#047857] hover:shadow-[0_4px_0_#059669] transition-all duration-150 cursor-pointer">
+                        <svg id="copy-icon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                            <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"></path>
+                        </svg>
+                        <svg id="check-icon" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+                        </svg>
+                        <span id="copy-btn-label">Copy IP</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Subtle quick-copy hint -->
+            <p class="mt-3 text-xs text-slate-400">
+                Click <span class="text-emerald-400 font-medium">Copy IP</span> above, then follow the 4 quick steps below to connect.
+            </p>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- 2. STEP-BY-STEP HOW TO JOIN GUIDE + VISUAL MINECRAFT UI MOCKUP    -->
+        <!-- ================================================================= -->
+        <section aria-labelledby="how-to-join-heading" class="rounded-3xl bg-slate-900/75 border border-slate-800/90 backdrop-blur-xl p-5 sm:p-8 lg:p-10 shadow-2xl">
+            
+            <!-- Section Header -->
+            <div class="pb-6 mb-8 border-b border-slate-800">
+                <div>
+                    <h2 id="how-to-join-heading" class="font-pixel text-lg sm:text-2xl text-white mb-1.5">How to Join the Server</h2>
+                    <p class="text-sm text-slate-400">Follow these steps to join using Minecraft Java Edition.</p>
+                </div>
+            </div>
+
+            <!-- Main 2-Column Layout: Steps on Left, Authentic Minecraft UI Mockup on Right -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+                
+                <!-- LEFT COLUMN: STEP-BY-STEP INSTRUCTIONS -->
+                <div class="lg:col-span-7">
+                    
+                    <div class="space-y-4">
+                        <!-- Step 1 -->
+                        <div class="flex gap-4 p-4 rounded-2xl bg-slate-950/60 border border-slate-800/80 hover:border-emerald-500/30 transition-colors">
+                            <div class="flex-shrink-0 w-9 h-9 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 font-pixel text-sm flex items-center justify-center">1</div>
+                            <div>
+                                <h3 class="font-semibold text-white text-base mb-1">Launch Minecraft: Java Edition</h3>
+                                <p class="text-sm text-slate-300 leading-relaxed">
+                                    Open the official <span class="text-white font-medium">Minecraft Launcher</span> (or your preferred launcher) and start <span class="text-emerald-300 font-medium">Minecraft: Java Edition</span> on the latest release version.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Step 2 -->
+                        <div class="flex gap-4 p-4 rounded-2xl bg-slate-950/60 border border-slate-800/80 hover:border-emerald-500/30 transition-colors">
+                            <div class="flex-shrink-0 w-9 h-9 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 font-pixel text-sm flex items-center justify-center">2</div>
+                            <div>
+                                <h3 class="font-semibold text-white text-base mb-1">Open Multiplayer &amp; Click "Add Server"</h3>
+                                <p class="text-sm text-slate-300 leading-relaxed">
+                                    On the main title screen, click <span class="px-1.5 py-0.5 rounded bg-slate-800 text-slate-200 font-medium text-xs">Multiplayer</span>, then click the <span class="px-1.5 py-0.5 rounded bg-slate-800 text-slate-200 font-medium text-xs">Add Server</span> button at the bottom right (or use <span class="text-slate-200">Direct Connection</span>).
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Step 3 -->
+                        <div class="flex gap-4 p-4 rounded-2xl bg-slate-950/60 border border-emerald-500/30 shadow-[0_0_25px_rgba(16,185,129,0.06)]">
+                            <div class="flex-shrink-0 w-9 h-9 rounded-xl bg-emerald-500 text-slate-950 font-pixel text-sm flex items-center justify-center font-bold">3</div>
+                            <div class="w-full">
+                                <h3 class="font-semibold text-white text-base mb-1">Enter the Server Address</h3>
+                                <p class="text-sm text-slate-300 leading-relaxed mb-2.5">
+                                    Set <strong>Server Name</strong> to <span class="text-slate-200">Samuel's Server</span>, and paste this into <strong>Server Address</strong>:
+                                </p>
+                                <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-lg bg-slate-900 border border-slate-700">
+                                    <code class="font-mono text-xs sm:text-sm text-emerald-400 font-semibold">minecraft.samuelm.us.to</code>
+                                    <button type="button" onclick="copyServerIP()" class="text-xs font-semibold text-emerald-400 hover:text-emerald-300 underline underline-offset-2 cursor-pointer">Copy</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Step 4 -->
+                        <div class="flex gap-4 p-4 rounded-2xl bg-slate-950/60 border border-slate-800/80 hover:border-emerald-500/30 transition-colors">
+                            <div class="flex-shrink-0 w-9 h-9 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 font-pixel text-sm flex items-center justify-center">4</div>
+                            <div>
+                                <h3 class="font-semibold text-white text-base mb-1">Save &amp; Join the World!</h3>
+                                <p class="text-sm text-slate-300 leading-relaxed">
+                                    Click <span class="px-1.5 py-0.5 rounded bg-slate-800 text-slate-200 font-medium text-xs">Done</span>, select <strong>Samuel's Server</strong> from your server list, and click <span class="text-emerald-300 font-semibold">Join Server</span> to spawn in.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- RIGHT COLUMN: AUTHENTIC MINECRAFT "EDIT SERVER INFO" VISUAL MOCKUP -->
+                <div class="lg:col-span-5">
+                    <div class="minecraft-preview rounded-2xl overflow-hidden border-2 border-slate-700/90 shadow-[0_20px_50px_rgba(0,0,0,0.75)] bg-[#1b120c] relative">
+                        <!-- Subtle Dirt Block Pattern Overlay (Classic Minecraft Menu Backdrop) -->
+                        <div class="p-5 sm:p-6 bg-gradient-to-b from-[#231710] via-[#1c120c] to-[#140d08]">
+                            
+                            <!-- Mockup Header Badge -->
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="text-[10px] font-mono uppercase tracking-widest text-amber-200/60 bg-black/40 px-2.5 py-1 rounded border border-amber-900/40">
+                                    In-Game Preview
+                                </span>
+                                <span class="text-[11px] font-pixel text-slate-300">Edit Server Info</span>
+                            </div>
+
+                            <!-- Authentic Minecraft Input Fields Mockup -->
+                            <div class="space-y-4">
+                                <!-- Server Name Field -->
+                                <div>
+                                    <label class="block font-pixel text-[11px] text-[#A0A0A0] mb-1.5">Server Name</label>
+                                    <div class="w-full px-3 py-2.5 bg-black border-2 border-[#A0A0A0] font-pixel text-xs text-white shadow-inner">
+                                        Samuel's Server
+                                    </div>
+                                </div>
+
+                                <!-- Server Address Field (Highlighted) -->
+                                <div>
+                                    <div class="flex items-center justify-between mb-1.5">
+                                        <label class="block font-pixel text-[11px] text-[#A0A0A0]">Server Address</label>
+                                        <span class="text-[10px] font-semibold text-emerald-400">Paste IP here</span>
+                                    </div>
+                                    <div class="w-full px-3 py-2.5 bg-black border-2 border-emerald-400 font-pixel text-xs text-emerald-300 shadow-[0_0_15px_rgba(16,185,129,0.25)] flex items-center justify-between">
+                                        <span class="truncate">minecraft.samuelm.us.to</span>
+                                        <span class="inline-block w-1.5 h-3.5 bg-white animate-pulse ml-1 flex-shrink-0"></span>
+                                    </div>
+                                </div>
+
+                                <!-- Server Resource Packs Toggle Button (Classic Stone Button Look) -->
+                                <div class="pt-1">
+                                    <div class="w-full py-2 px-3 bg-[#727272] border-t-2 border-l-2 border-[#AAA] border-b-2 border-r-2 border-[#333] text-center font-pixel text-[11px] text-white shadow">
+                                        Server Resource Packs: Enabled
+                                    </div>
+                                </div>
+
+                                <!-- Classic Minecraft "Done" & "Cancel" Buttons -->
+                                <div class="pt-3 space-y-2">
+                                    <button type="button" onclick="copyServerIP()" class="w-full py-2.5 px-4 bg-[#3c8527] hover:bg-[#469b2e] border-t-2 border-l-2 border-[#6cc349] border-b-2 border-r-2 border-[#1d4d13] text-center font-pixel text-xs text-white shadow-md transition-colors cursor-pointer">
+                                        Done (Click to Copy IP)
+                                    </button>
+                                    <div class="w-full py-2 px-4 bg-[#6E6E6E] border-t-2 border-l-2 border-[#9E9E9E] border-b-2 border-r-2 border-[#383838] text-center font-pixel text-xs text-slate-200 opacity-80">
+                                        Cancel
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                    <p class="text-center text-xs text-slate-400 mt-3">
+                        Match your screen to the preview above and click <span class="text-slate-200 font-medium">Done</span>.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- 3. QUICK SERVER INFO, RULES & TROUBLESHOOTING CARDS               -->
+        <!-- ================================================================= -->
+        <section aria-label="Server Information and Rules" class="grid grid-cols-1 md:grid-cols-3 gap-5">
+            
+            <!-- Card 1: 100% Free to Play -->
+            <div class="rounded-2xl bg-slate-900/75 border border-slate-800/90 backdrop-blur-md p-6 flex flex-col justify-between hover:border-emerald-500/30 transition-colors">
+                <div>
+                    <div class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 flex items-center justify-center mb-4">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-pixel text-sm sm:text-base text-white mb-2">100% Free to Play</h3>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        Open to everyone with zero pay-to-win ranks or hidden fees. Just log in, gather resources, build your base, and explore the mountains.
+                    </p>
+                </div>
+                <div class="mt-4 pt-3 border-t border-slate-800/80 text-xs text-emerald-400 font-medium">
+                    • No Whitelist Required
+                </div>
+            </div>
+
+            <!-- Card 2: Community Rules -->
+            <div class="rounded-2xl bg-slate-900/75 border border-slate-800/90 backdrop-blur-md p-6 flex flex-col justify-between hover:border-emerald-500/30 transition-colors">
+                <div>
+                    <div class="w-10 h-10 rounded-xl bg-sky-500/15 border border-sky-500/30 text-sky-400 flex items-center justify-center mb-4">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-pixel text-sm sm:text-base text-white mb-2">Simple Server Rules</h3>
+                    <ul class="text-sm text-slate-300 space-y-1.5">
+                        <li class="flex items-start gap-2">
+                            <span class="text-emerald-400 font-bold">✓</span>
+                            <span>Be respectful and welcoming to all players.</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-emerald-400 font-bold">✓</span>
+                            <span>No griefing, stealing, or uninvited PvP.</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-emerald-400 font-bold">✓</span>
+                            <span>No hacked clients, X-ray, or unfair exploits.</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="mt-4 pt-3 border-t border-slate-800/80 text-xs text-slate-400">
+                    • Fair &amp; Friendly Survival
+                </div>
+            </div>
+
+            <!-- Card 3: Quick Troubleshooting Tip -->
+            <div class="rounded-2xl bg-slate-900/75 border border-slate-800/90 backdrop-blur-md p-6 flex flex-col justify-between hover:border-emerald-500/30 transition-colors">
+                <div>
+                    <div class="w-10 h-10 rounded-xl bg-amber-500/15 border border-amber-500/30 text-amber-400 flex items-center justify-center mb-4">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-pixel text-sm sm:text-base text-white mb-2">Can't Connect?</h3>
+                    <p class="text-sm text-slate-300 leading-relaxed mb-3">
+                        Double-check that there are <strong>no extra spaces</strong> before or after <code class="text-amber-300 font-mono text-xs">minecraft.samuelm.us.to</code>, and ensure your game is updated to the latest version.
+                    </p>
+                </div>
+                <button type="button" onclick="toggleTroubleshoot()" class="mt-2 pt-3 border-t border-slate-800/80 text-left text-xs font-semibold text-amber-300 hover:text-amber-200 flex items-center justify-between cursor-pointer">
+                    <span>More connection tips</span>
+                    <span id="troubleshoot-arrow" class="transition-transform duration-200">↓</span>
+                </button>
+                <div id="troubleshoot-extra" class="hidden mt-2.5 text-xs text-slate-400 space-y-1.5 bg-slate-950/60 p-3 rounded-xl border border-slate-800">
+                    <p>• Try clicking <strong>Refresh</strong> on your Multiplayer server list.</p>
+                    <p>• Make sure you aren't using <code class="text-slate-300">http://</code> in front of the IP.</p>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="text-center pt-2 pb-6 text-xs text-slate-400 space-y-1">
+            <p>
+                Server IP: <button type="button" onclick="copyServerIP()" class="font-mono text-emerald-400 hover:underline cursor-pointer">minecraft.samuelm.us.to</button>
+            </p>
+            <p class="text-slate-500">
+                Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.
+            </p>
+        </footer>
+
+    </div>
+
+
+    <script type="text/javascript" src="js/index.js"></script>
+    <script type="text/javascript" src="js/utils.js"></script>
+</body>
+</html>

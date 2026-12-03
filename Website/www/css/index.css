@@ -1,0 +1,225 @@
+@import url('https://fonts.googleapis.com/css?family=VT323');
+
+@import url('https://fonts.googleapis.com/css?family=Lexend+Deca|Roboto&display=swap');
+/*
+Google fonts
+font-family: 'VT323', monospace;
+font-family: 'Roboto', sans-serif;
+font-family: 'Lexend Deca', sans-serif;
+*/
+
+:root {
+    --text-color: rgb(0, 0, 0);
+    /* Variable for text color */
+    --background-color: rgb(255, 255, 255);
+    /* Variable for background color */
+    --accent-color: hsl(200, 100%, 50%);
+    /* Accent color */
+}
+
+/*
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --text-color: rgb(255, 255, 255);
+        --background-color: rgb(0, 0, 0);
+        --accent-color: hsl(200, 100%, 50%);
+    }
+}*/
+
+/* Base layout */
+body {
+    color: var(--text-color);
+    background-color: var(--background-color);
+    margin: 0;
+}
+
+.night-sky {
+    background: linear-gradient(to bottom, #060913, #0f172a 55%, #1e293b);
+}
+
+.day-sky {
+    background: linear-gradient(to bottom, #7dd3fc, #bae6fd 55%, #fde68a);
+    opacity: 0;
+    transition: opacity 800ms ease;
+}
+
+.horizon-glow {
+    background: linear-gradient(to top, rgb(2 44 34 / 0.4), rgb(30 27 75 / 0.3), transparent);
+}
+
+.night-stars,
+.night-moon,
+.day-sun,
+.daytime-wash,
+.daytime-landscape {
+    transition: opacity 800ms ease, filter 800ms ease;
+}
+
+.day-sun {
+    opacity: 0;
+    background: #fde68a;
+    border: 4px solid rgb(254 243 199 / 0.8);
+    box-shadow: 0 0 48px rgb(253 230 138 / 0.75);
+}
+
+.daytime-wash {
+    opacity: 0;
+    background: linear-gradient(to bottom, rgb(186 230 253 / 0.04), rgb(186 230 253 / 0.08) 55%, rgb(253 230 138 / 0.16));
+}
+
+@media (prefers-color-scheme: light) {
+
+    .day-sky,
+    .day-sun,
+    .daytime-wash {
+        opacity: 1;
+    }
+
+    .night-moon {
+        opacity: 0;
+    }
+
+    #parallax-bg .night-stars {
+        opacity: 0;
+    }
+
+    .horizon-glow {
+        background: linear-gradient(to top, rgb(16 185 129 / 0.3), rgb(251 191 36 / 0.22), transparent);
+    }
+
+    .daytime-landscape {
+        filter: brightness(1.7) saturate(0.85);
+    }
+
+    .text-2xl,.text-base,.text-xs {
+        text-shadow: 0 0 0.3rem rgb(255 255 255);
+    }
+
+    #page-content {
+        color: #0f172a;
+        background: rgba(255, 255, 255, 0.3);
+        border-radius: 1.5rem;
+    }
+
+    #page-content [class*="bg-slate-900"],
+    #page-content [class*="bg-slate-950"] {
+        background-color: #f8fafc !important;
+    }
+
+    #page-content [class*="bg-slate-800"] {
+        background-color: #e2e8f0 !important;
+    }
+
+    #page-content [class*="border-slate-800"],
+    #page-content [class*="border-slate-700"] {
+        border-color: #cbd5e1 !important;
+    }
+
+    #page-content .text-white,
+    #page-content .text-slate-100,
+    #page-content .text-slate-200,
+    #page-content .text-slate-300 {
+        color: #1e293b !important;
+    }
+
+    #page-content .text-slate-400,
+    #page-content .text-slate-500 {
+        color: #475569 !important;
+    }
+
+    #page-content .text-emerald-300,
+    #page-content .text-emerald-400 {
+        color: #047857 !important;
+    }
+
+    #page-content .text-sky-400 {
+        color: #0369a1 !important;
+    }
+
+    #page-content .text-amber-400 {
+        color: #b45309 !important;
+    }
+
+    #page-content .minecraft-preview .text-white {
+        color: #fff !important;
+    }
+
+    #page-content .minecraft-preview .text-slate-200 {
+        color: #e2e8f0 !important;
+    }
+
+    #page-content .minecraft-preview .text-slate-300 {
+        color: #cbd5e1 !important;
+    }
+
+    #page-content .minecraft-preview .text-emerald-300 {
+        color: #6ee7b7 !important;
+    }
+
+    #page-content .minecraft-preview .text-emerald-400 {
+        color: #34d399 !important;
+    }
+
+    #page-content .server-status-pill[data-state="checking"] .status-label,
+    #page-content .server-status-pill[data-state="unavailable"] .status-label {
+        color: #475569;
+    }
+
+    #page-content .server-status-pill[data-state="offline"] .status-label {
+        color: #b91c1c;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .day-sky,
+    .night-stars,
+    .night-moon,
+    .day-sun,
+    .daytime-wash,
+    .daytime-landscape {
+        transition: none;
+    }
+}
+
+.server-status-pill[data-state="checking"],
+.server-status-pill[data-state="unavailable"] {
+    border-color: rgb(100 116 139 / 0.4);
+}
+
+.server-status-pill[data-state="offline"] {
+    border-color: rgb(239 68 68 / 0.4);
+}
+
+.server-status-pill[data-state="online"] .status-ping {
+    opacity: 0.75;
+}
+
+.server-status-pill:not([data-state="online"]) .status-ping {
+    opacity: 0;
+}
+
+.server-status-pill[data-state="checking"] .status-dot,
+.server-status-pill[data-state="unavailable"] .status-dot {
+    background-color: rgb(148 163 184);
+}
+
+.server-status-pill[data-state="offline"] .status-dot {
+    background-color: rgb(239 68 68);
+}
+
+.server-status-pill[data-state="checking"] .status-label,
+.server-status-pill[data-state="unavailable"] .status-label {
+    color: rgb(203 213 225);
+}
+
+.server-status-pill[data-state="offline"] .status-label {
+    color: rgb(252 165 165);
+}
+
+/* Tablet / tall aspact ratio */
+@media screen and (min-aspect-ratio: 1/3) and (min-aspect-ratio: 3/4) and (min-width:300px) {}
+
+/*    <--  Landscape layout / Standard (with min-width) -->     */
+@media screen and (min-aspect-ratio: 3/2) and (min-width:400px) {}
