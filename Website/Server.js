@@ -4,100 +4,109 @@ const fs = require('fs');
 const net = require('net');
 
 const port = 8082;//testing port
+
 const minecraftPort = Number(process.env.MINECRAFT_SERVER_PORT || 25565);
+const minecraftHost = process.env.MINECRAFT_SERVER_HOST || 'localhost';
+//const minecraftHost = process.env.MINECRAFT_SERVER_HOST || '192.168.0.103';
 
-function encodeVarInt(value) {
-    const bytes = [];
-    do {
-        let byte = value & 0x7f;
-        value >>>= 7;
-        if (value !== 0) byte |= 0x80;
-        bytes.push(byte);
-    } while (value !== 0);
-    return Buffer.from(bytes);
-}
+let minecraftServerStatusEngine = {
 
-function readVarInt(buffer, offset) {
-    let value = 0;
-    for (let index = 0; index < 5; index++) {
-        if (offset + index >= buffer.length) return undefined;
-        const byte = buffer[offset + index];
-        value |= (byte & 0x7f) << (index * 7);
-        if ((byte & 0x80) === 0) return { value: value >>> 0, bytes: index + 1 };
-    }
-    return null;
-}
+    encodeVarInt: function (value) {
+        // Encode a number as a VarInt (variable-length integer) and return it as a Buffer so it can be read by the Minecraft server.
+        const bytes = [];
+        do {
+            let byte = value & 0x7f;
+            value >>>= 7;// Use unsigned right shift to avoid sign extension
+            if (value !== 0) byte |= 0x80;
+            bytes.push(byte);
+        } while (value !== 0);
+        return Buffer.from(bytes);
+    },
+    readVarInt: function (buffer, offset) {
+        // Read a VarInt (variable-length integer) from a Buffer starting at the given offset and return an object containing the value and the number of bytes read.
+        let value = 0;
+        for (let index = 0; index < 5; index++) {
+            if (offset + index >= buffer.length) return undefined;
+            const byte = buffer[offset + index];
+            value |= (byte & 0x7f) << (index * 7);// Use bitwise OR to accumulate the value
+            if ((byte & 0x80) === 0) return { value: value >>> 0, bytes: index + 1 };
+        }
+        return null;
+    },
+    readMinecraftStatus: function (buffer) {
+        // Read the Minecraft server status from a Buffer and return true if the server is online, false if it's offline, or undefined if the data is incomplete.
+        const packetLength = this.readVarInt(buffer, 0);
+        if (packetLength === undefined) return undefined;
+        if (packetLength === null || packetLength.value > 1048576) return false;
 
-function readMinecraftStatus(buffer) {
-    const packetLength = readVarInt(buffer, 0);
-    if (packetLength === undefined) return undefined;
-    if (packetLength === null || packetLength.value > 1048576) return false;
+        const packetStart = packetLength.bytes;
+        const packetEnd = packetStart + packetLength.value;
+        if (buffer.length < packetEnd) return undefined;
 
-    const packetStart = packetLength.bytes;
-    const packetEnd = packetStart + packetLength.value;
-    if (buffer.length < packetEnd) return undefined;
+        const packetId = this.readVarInt(buffer, packetStart);
+        if (!packetId || packetId.value !== 0) return false;
 
-    const packetId = readVarInt(buffer, packetStart);
-    if (!packetId || packetId.value !== 0) return false;
+        const jsonLength = this.readVarInt(buffer, packetStart + packetId.bytes);// Read the length of the JSON data
+        if (!jsonLength) return false;
 
-    const jsonLength = readVarInt(buffer, packetStart + packetId.bytes);
-    if (!jsonLength) return false;
+        const jsonStart = packetStart + packetId.bytes + jsonLength.bytes;
+        if (jsonStart + jsonLength.value > packetEnd) return false;
 
-    const jsonStart = packetStart + packetId.bytes + jsonLength.bytes;
-    if (jsonStart + jsonLength.value > packetEnd) return false;
+        try {// Parse the JSON data and check if it contains the expected properties
+            const status = JSON.parse(buffer.toString('utf8', jsonStart, jsonStart + jsonLength.value));
+            return Boolean(status && typeof status === 'object' && status.version && status.players);
+        } catch {
+            return false;
+        }
+    },
+    checkMinecraftServer: function () {
+        // Check if the Minecraft server is online by connecting to it and reading its status.
+        if (!Number.isInteger(minecraftPort) || minecraftPort < 1 || minecraftPort > 65535) {
+            return Promise.resolve(false);
+        }
 
-    try {
-        const status = JSON.parse(buffer.toString('utf8', jsonStart, jsonStart + jsonLength.value));
-        return Boolean(status && typeof status === 'object' && status.version && status.players);
-    } catch {
-        return false;
-    }
-}
+        return new Promise((resolve) => {// Create a TCP connection to the Minecraft server and handle the response
+            const socket = net.createConnection({ host: minecraftHost, port: minecraftPort });// Create a TCP connection to the Minecraft server
+            let response = Buffer.alloc(0);
+            let finished = false;
 
-function checkMinecraftServer() {
-    if (!Number.isInteger(minecraftPort) || minecraftPort < 1 || minecraftPort > 65535) {
-        return Promise.resolve(false);
-    }
+            const finish = (online) => {// Finish the check and resolve the promise with the result
+                if (finished) return;
+                finished = true;
+                socket.destroy();
+                resolve(online);
+            };
 
-    return new Promise((resolve) => {
-        const socket = net.createConnection({ host: '127.0.0.1', port: minecraftPort });
-        let response = Buffer.alloc(0);
-        let finished = false;
-
-        const finish = (online) => {
-            if (finished) return;
-            finished = true;
-            socket.destroy();
-            resolve(online);
-        };
-
-        socket.setTimeout(2000);
-        socket.once('connect', () => {
-            const address = Buffer.from('localhost', 'utf8');
-            const handshake = Buffer.concat([
-                encodeVarInt(0),
-                encodeVarInt(767),
-                encodeVarInt(address.length),
-                address,
-                Buffer.from([minecraftPort >> 8, minecraftPort & 0xff]),
-                encodeVarInt(1)
-            ]);
-            socket.write(Buffer.concat([
-                encodeVarInt(handshake.length),
-                handshake,
-                Buffer.from([1, 0])
-            ]));
+            socket.setTimeout(2000);
+            socket.once('connect', () => {// Send a handshake packet to the Minecraft server to request its status
+                const address = Buffer.from(minecraftHost, 'utf8');// Convert the server address to a Buffer
+                const handshake = Buffer.concat([// Construct the handshake packet with the server address and port
+                    this.encodeVarInt(0),
+                    this.encodeVarInt(767),
+                    this.encodeVarInt(address.length),
+                    address,
+                    Buffer.from([minecraftPort >> 8, minecraftPort & 0xff]),
+                    this.encodeVarInt(1)
+                ]);
+                socket.write(Buffer.concat([
+                    this.encodeVarInt(handshake.length),
+                    handshake,
+                    Buffer.from([1, 0])
+                ]));
+            });
+            socket.on('data', (chunk) => {// Read the response from the Minecraft server and check if it contains the expected status
+                response = Buffer.concat([response, chunk]);
+                const status = this.readMinecraftStatus(response);
+                if (status !== undefined) finish(status);
+            });
+            socket.once('timeout', () => finish(false));
+            socket.once('error', () => finish(false));
+            socket.once('close', () => finish(false));
         });
-        socket.on('data', (chunk) => {
-            response = Buffer.concat([response, chunk]);
-            const status = readMinecraftStatus(response);
-            if (status !== undefined) finish(status);
-        });
-        socket.once('timeout', () => finish(false));
-        socket.once('error', () => finish(false));
-        socket.once('close', () => finish(false));
-    });
+    }
 }
+
+
 
 async function notfoundpage(response, url) {
     //404 page goes here
@@ -141,7 +150,7 @@ const server = http.createServer(function (request, response) {///Create server
                 break;
             }
 
-            checkMinecraftServer().then((online) => {
+            minecraftServerStatusEngine.checkMinecraftServer().then((online) => {
                 response.writeHead(200, {
                     'Content-type': 'application/json',
                     'Cache-Control': 'no-store'
@@ -151,7 +160,7 @@ const server = http.createServer(function (request, response) {///Create server
             break;
 
         case '/': case '/index.html':
-            
+
             try {
                 fs.readFile('./www/index.html', function (err, databuffer) {
                     if (err) {
